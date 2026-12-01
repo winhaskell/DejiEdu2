@@ -142,26 +142,27 @@
 
 /* === 全站通用：手机端直接展示导航栏（与电脑端一致，不折叠） === */
 
+/* === 全站通用：手机端直接平铺展示导航栏（带充足间距） === */
+
 (function () {
   var style = document.createElement('style');
   style.textContent =
-    /* 1. 彻底隐藏汉堡折叠图标 */
-    '.mobile-nav-toggle { display: none !important; }' +
-    /* 2. 在手机/平板屏幕（<1200px）强制显示横向导航栏，并支持自动换行 */
+    '.mobile-nav-toggle, #customMobileBtn, #customMobileDrawer { display: none !important; }' +
     '@media (max-width: 1199px) {' +
-      '.header .container-fluid { flex-wrap: wrap !important; gap: 10px; }' +
-      '.navmenu { display: block !important; width: 100% !important; order: 3 !important; padding: 6px 0 !important; }' +
+      '.header .container-fluid { flex-wrap: wrap !important; gap: 8px; }' +
+      '.navmenu { display: block !important; width: 100% !important; order: 3 !important; padding: 4px 0 !important; }' +
       '.navmenu ul { ' +
         'display: flex !important; flex-wrap: wrap !important; justify-content: flex-start !important; ' +
-        'gap: 10px 16px !important; position: static !important; inset: auto !important; ' +
-        'padding: 8px 0 0 0 !important; margin: 0 !important; background: transparent !important; ' +
+        'column-gap: 20px !important; row-gap: 8px !important; position: static !important; inset: auto !important; ' +
+        'padding: 10px 0 2px 0 !important; margin: 0 !important; background: transparent !important; ' +
         'box-shadow: none !important; border-top: 1px solid #e2e8f0 !important; list-style: none !important;' +
       '}' +
-      '.navmenu a, .navmenu a:focus { padding: 4px 0 !important; font-size: 14px !important; color: #1e293b !important; }' +
+      '.navmenu ul li { margin: 0 !important; padding: 0 !important; }' +
+      '.navmenu a, .navmenu a:focus { display: inline-block !important; padding: 4px 2px !important; font-size: 14px !important; color: #1e293b !important; }' +
       '.navmenu a.active { color: #5fcf80 !important; font-weight: 700 !important; }' +
-      /* 隐藏多余的多级下拉箭头，保持清爽 */
       '.navmenu .dropdown ul { display: none !important; }' +
     '}';
   document.head.appendChild(style);
 })();
+
 
