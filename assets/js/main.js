@@ -147,7 +147,7 @@
 (function () {
   var style = document.createElement('style');
   style.textContent =
-    '.mobile-nav-toggle, #customMobileBtn, #customMobileDrawer { display: none !important; }' +
+    '.mobile-nav-toggle, #customMobileBtn, #customMobileDrawer, .footer-newsletter { display: none !important; }' +
     '@media (max-width: 1199px) {' +
       '.header .container-fluid { flex-wrap: wrap !important; gap: 8px; }' +
       '.navmenu { display: block !important; width: 100% !important; order: 3 !important; padding: 4px 0 !important; }' +
