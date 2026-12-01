@@ -140,53 +140,28 @@
 
 
 
-/* === 全站通用：隐藏旧版重复图标 + 注入手机端统一导航菜单 === */
+/* === 全站通用：手机端直接展示导航栏（与电脑端一致，不折叠） === */
 
 (function () {
-  // 1. 注入全局样式：隐藏原版 .mobile-nav-toggle，电脑端隐藏新版手机菜单
   var style = document.createElement('style');
   style.textContent =
+    /* 1. 彻底隐藏汉堡折叠图标 */
     '.mobile-nav-toggle { display: none !important; }' +
-    '@media (min-width: 1200px) { #globalMobileBtn, #globalMobileDrawer { display: none !important; } }';
+    /* 2. 在手机/平板屏幕（<1200px）强制显示横向导航栏，并支持自动换行 */
+    '@media (max-width: 1199px) {' +
+      '.header .container-fluid { flex-wrap: wrap !important; gap: 10px; }' +
+      '.navmenu { display: block !important; width: 100% !important; order: 3 !important; padding: 6px 0 !important; }' +
+      '.navmenu ul { ' +
+        'display: flex !important; flex-wrap: wrap !important; justify-content: flex-start !important; ' +
+        'gap: 10px 16px !important; position: static !important; inset: auto !important; ' +
+        'padding: 8px 0 0 0 !important; margin: 0 !important; background: transparent !important; ' +
+        'box-shadow: none !important; border-top: 1px solid #e2e8f0 !important; list-style: none !important;' +
+      '}' +
+      '.navmenu a, .navmenu a:focus { padding: 4px 0 !important; font-size: 14px !important; color: #1e293b !important; }' +
+      '.navmenu a.active { color: #5fcf80 !important; font-weight: 700 !important; }' +
+      /* 隐藏多余的多级下拉箭头，保持清爽 */
+      '.navmenu .dropdown ul { display: none !important; }' +
+    '}';
   document.head.appendChild(style);
-
-  // 2. 创建手机端右上角“☰ 菜单”按钮
-  var btn = document.createElement('button');
-  btn.id = 'globalMobileBtn';
-  btn.type = 'button';
-  btn.textContent = '☰ 菜单';
-  btn.style.cssText =
-    'position:fixed;top:15px;right:16px;z-index:99999;background:#183654;color:#fff;' +
-    'border:1px solid rgba(255,255,255,0.3);padding:6px 12px;border-radius:6px;' +
-    'font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.2);cursor:pointer;';
-
-  // 3. 创建下拉菜单面板（全站统一中文导航）
-  var drawer = document.createElement('div');
-  drawer.id = 'globalMobileDrawer';
-  drawer.style.cssText =
-    'display:none;position:fixed;top:58px;right:16px;width:200px;background:#ffffff;' +
-    'border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.18);' +
-    'padding:6px 0;z-index:99999;';
-
-  var links = [
-    ['首页', 'index.html'],
-    ['关于得骥', 'about.html'],
-    ['核心课程', 'courses.html'],
-    ['名师团队', 'trainers.html'],
-    ['校园活动', 'events.html'],
-    ['班型学费', 'pricing.html'],
-    ['联系我们', 'contact.html']
-  ];
-
-  drawer.innerHTML = links.map(function (item, idx) {
-    var border = idx < links.length - 1 ? 'border-bottom:1px solid #f1f5f9;' : '';
-    return '<a href="' + item[1] + '" style="display:block;padding:10px 18px;color:#1e293b;font-weight:600;text-decoration:none;' + border + '">' + item[0] + '</a>';
-  }).join('');
-
-  btn.onclick = function () {
-    drawer.style.display = (drawer.style.display === 'block') ? 'none' : 'block';
-  };
-
-  document.body.appendChild(btn);
-  document.body.appendChild(drawer);
 })();
+
