@@ -167,23 +167,21 @@
 
 
   /* 全站统一替换为得骥文化集团版权与设计者署名 */
+
   var copyrightEl = document.querySelector('#footer .copyright');
   if (copyrightEl) {
     copyrightEl.style.color = '#10B981';
-    copyrightEl.innerHTML = '© Copyright <strong>得骥文化（南京）集团有限公司</strong> All Rights Reserved';
-  }
-
-  var creditsEl = document.querySelector('#footer .credits');
-  if (creditsEl) {
-    creditsEl.style.color = '#3B82F6';
-    
-    creditsEl.innerHTML =
+    copyrightEl.innerHTML =
+    '<p style="margin-bottom:4px;">© Copyright <strong>得骥文化（南京）集团有限公司</strong> All Rights Reserved</p>' +
+    '<div class="credits" style="font-size:14px;">' +
       'Designed by <a href="javascript:void(0)" ' +
       'onclick="var u=[\'h\',\'t\',\'t\',\'p\',\'s\',\':\',\'/\',\'/\',\'c\',\'h\',\'e\',\'n\',\'m\',\'u\',\'j\',\'u\',\'n\',\'.\',\'c\',\'n\'].join(\'\');window.open(u,\'_blank\')" ' +
       'onmouseover="this.style.textDecoration=\'underline\'" ' +
       'onmouseout="this.style.textDecoration=\'none\'" ' +
-      
-      'style="color:#F59E0B;font-weight:700;cursor:pointer;">Alan Chen</a> 最后更新 2026.12.02';
+      'style="color:#F59E0B;font-weight:700;cursor:pointer;">Alan Chen</a> 最后更新 2026.12.02' +
+    '</div>';
+
+    
   }
 
 
