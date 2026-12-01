@@ -12,11 +12,14 @@
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
-  <!-- Fonts -->
+  <!-- Fonts 
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  -->
 
+
+  
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
@@ -36,14 +39,17 @@
   ======================================================== -->
 </head>
 
+  
 <body class="index-page">
 
+  <!-- 原来代码 Section
+  
   <header id="header" class="header d-flex align-items-center sticky-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
       <a href="index.html" class="logo d-flex align-items-center me-auto">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.png" alt=""> -->
+
+  
         <h1 class="sitename">得骥教育</h1>
       </a>
 
@@ -59,11 +65,9 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
         
-<!-- <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>  给手机菜单按钮加上加载 -->
-<i class="mobile-nav-toggle d-xl-none bi bi-list" style="font-style:normal;font-size:22px;padding:4px 10px;border:1px solid #cbd5e1;border-radius:6px;margin-left:10px;cursor:pointer;">☰</i>
+ <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>  
 
-
-        
+  
       </nav>
 
       <a class="btn-getstarted" href="courses.html">Get Started</a>
@@ -71,6 +75,64 @@
     </div>
   </header>
 
+ -->
+
+
+
+  <style>
+    @media (min-width: 1200px) {
+      #customMobileBtn, #customMobileDrawer { display: none !important; }
+    }
+  </style>
+
+  <header id="header" class="header d-flex align-items-center sticky-top" style="background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:9999;">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 16px;">
+
+      <!-- 左侧品牌名称 -->
+      <a href="index.html" class="logo d-flex align-items-center me-auto" style="text-decoration:none;">
+        <h1 class="sitename" style="margin:0;font-size:22px;font-weight:700;color:#183654;">得骥教育</h1>
+      </a>
+
+      <!-- 桌面端横向导航（电脑显示，手机自动隐藏） -->
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html" class="active">首页</a></li>
+          <li><a href="about.html">关于得骥</a></li>
+          <li><a href="courses.html">核心课程</a></li>
+          <li><a href="trainers.html">名师团队</a></li>
+          <li><a href="events.html">校园活动</a></li>
+          <li><a href="pricing.html">班型学费</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </nav>
+
+      <!-- 右侧操作区：课程按钮 + 手机端专属菜单按钮 -->
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a class="btn-getstarted" href="courses.html" style="background:#5fcf80;color:#fff;padding:7px 16px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;">课程</a>
+        <button type="button" id="customMobileBtn" onclick="var m=document.getElementById('customMobileDrawer');m.style.display=(m.style.display==='block'?'none':'block');"
+          style="background:#183654;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;">
+          ☰ 菜单
+        </button>
+      </div>
+
+    </div>
+
+    <!-- 手机端点击“☰ 菜单”展开的下拉导航面板 -->
+    <div id="customMobileDrawer" style="display:none;position:absolute;top:100%;left:0;width:100%;background:#ffffff;border-top:1px solid #e5e7eb;border-bottom:2px solid #183654;box-shadow:0 10px 25px rgba(0,0,0,0.12);padding:12px 20px;z-index:10000;">
+      <a href="index.html" style="display:block;padding:10px 0;border-bottom:1px dashed #e5e7eb;color:#183654;font-weight:600;text-decoration:none;">首页 (Home)</a>
+      <a href="about.html" style="display:block;padding:10px 0;border-bottom:1px dashed #e5e7eb;color:#1e293b;text-decoration:none;">关于得骥 (About)</a>
+      <a href="courses.html" style="display:block;padding:10px 0;border-bottom:1px dashed #e5e7eb;color:#1e293b;text-decoration:none;">核心课程 (Courses)</a>
+      <a href="trainers.html" style="display:block;padding:10px 0;border-bottom:1px dashed #e5e7eb;color:#1e293b;text-decoration:none;">名师团队 (Trainers)</a>
+      <a href="events.html" style="display:block;padding:10px 0;border-bottom:1px dashed #e5e7eb;color:#1e293b;text-decoration:none;">校园活动 (Events)</a>
+      <a href="pricing.html" style="display:block;padding:10px 0;border-bottom:1px dashed #e5e7eb;color:#1e293b;text-decoration:none;">班型学费 (Pricing)</a>
+      <a href="contact.html" style="display:block;padding:10px 0;color:#1e293b;text-decoration:none;">联系我们 (Contact)</a>
+    </div>
+  </header>
+
+
+
+
+  
   <main class="main">
 
     <!-- Hero Section -->
