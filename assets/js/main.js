@@ -1,7 +1,7 @@
 /**
 * Template Name: Mentor
 * Template URL: https://bootstrapmade.com/mentor-free-education-bootstrap-theme/
-* Updated: Aug 07 2024 with Bootstrap v5.3.3
+* Updated: Aug 07 2026 with Bootstrap v5.3.3
 * Author: BootstrapMade.com
 * License: https://bootstrapmade.com/license/
 */
@@ -133,4 +133,60 @@
 
   window.addEventListener("load", initSwiper);
 
+})();
+
+
+
+
+
+
+/* === 全站通用：隐藏旧版重复图标 + 注入手机端统一导航菜单 === */
+
+(function () {
+  // 1. 注入全局样式：隐藏原版 .mobile-nav-toggle，电脑端隐藏新版手机菜单
+  var style = document.createElement('style');
+  style.textContent =
+    '.mobile-nav-toggle { display: none !important; }' +
+    '@media (min-width: 1200px) { #globalMobileBtn, #globalMobileDrawer { display: none !important; } }';
+  document.head.appendChild(style);
+
+  // 2. 创建手机端右上角“☰ 菜单”按钮
+  var btn = document.createElement('button');
+  btn.id = 'globalMobileBtn';
+  btn.type = 'button';
+  btn.textContent = '☰ 菜单';
+  btn.style.cssText =
+    'position:fixed;top:15px;right:16px;z-index:99999;background:#183654;color:#fff;' +
+    'border:1px solid rgba(255,255,255,0.3);padding:6px 12px;border-radius:6px;' +
+    'font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.2);cursor:pointer;';
+
+  // 3. 创建下拉菜单面板（全站统一中文导航）
+  var drawer = document.createElement('div');
+  drawer.id = 'globalMobileDrawer';
+  drawer.style.cssText =
+    'display:none;position:fixed;top:58px;right:16px;width:200px;background:#ffffff;' +
+    'border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.18);' +
+    'padding:6px 0;z-index:99999;';
+
+  var links = [
+    ['首页', 'index.html'],
+    ['关于得骥', 'about.html'],
+    ['核心课程', 'courses.html'],
+    ['名师团队', 'trainers.html'],
+    ['校园活动', 'events.html'],
+    ['班型学费', 'pricing.html'],
+    ['联系我们', 'contact.html']
+  ];
+
+  drawer.innerHTML = links.map(function (item, idx) {
+    var border = idx < links.length - 1 ? 'border-bottom:1px solid #f1f5f9;' : '';
+    return '<a href="' + item[1] + '" style="display:block;padding:10px 18px;color:#1e293b;font-weight:600;text-decoration:none;' + border + '">' + item[0] + '</a>';
+  }).join('');
+
+  btn.onclick = function () {
+    drawer.style.display = (drawer.style.display === 'block') ? 'none' : 'block';
+  };
+
+  document.body.appendChild(btn);
+  document.body.appendChild(drawer);
 })();
