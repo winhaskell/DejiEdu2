@@ -172,9 +172,9 @@
   if (copyrightEl) {
     copyrightEl.style.color = '#10B981';
     copyrightEl.innerHTML =
-    '<p style="margin-bottom:4px;">© Copyright <strong>得骥文化（南京）集团有限公司</strong> All Rights Reserved</p>' +
+    '<p style="margin-bottom:4px;">© <strong>得骥文化集团</strong> 版权所有</p>' +
     '<div class="credits" style="font-size:14px;">' +
-      'Designed by <a href="javascript:void(0)" ' +
+      '设计与开发：<a href="javascript:void(0)" ' +
       'onclick="var u=[\'h\',\'t\',\'t\',\'p\',\'s\',\':\',\'/\',\'/\',\'c\',\'h\',\'e\',\'n\',\'m\',\'u\',\'j\',\'u\',\'n\',\'.\',\'c\',\'n\'].join(\'\');window.open(u,\'_blank\')" ' +
       'onmouseover="this.style.textDecoration=\'underline\'" ' +
       'onmouseout="this.style.textDecoration=\'none\'" ' +
