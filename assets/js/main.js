@@ -179,7 +179,7 @@
       'onclick="var u=[\'h\',\'t\',\'t\',\'p\',\'s\',\':\',\'/\',\'/\',\'c\',\'h\',\'e\',\'n\',\'m\',\'u\',\'j\',\'u\',\'n\',\'.\',\'c\',\'n\'].join(\'\');window.open(u,\'_blank\')" ' +
       'onmouseover="this.style.textDecoration=\'underline\'" ' +
       'onmouseout="this.style.textDecoration=\'none\'" ' +
-      'style="color:#F59E0B;font-weight:700;cursor:pointer;">Alan Chen</a> 最后更新 2026.12.02' +
+      'style="color:#F59E0B;font-weight:700;cursor:pointer;">Alan Chen</a> 最后更新 2026.12.03' +
     '</div>';
 
     
