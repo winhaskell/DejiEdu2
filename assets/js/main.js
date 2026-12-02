@@ -148,6 +148,7 @@
   var style = document.createElement('style');
   style.textContent =
     '.mobile-nav-toggle, #customMobileBtn, #customMobileDrawer, .footer-newsletter { display: none !important; }' +
+    '#hero { background: linear-gradient(135deg, #10273E 0%, #1E4469 100%) !important; }' +
     '@media (max-width: 1199px) {' +
       '.header .container-fluid { flex-wrap: wrap !important; gap: 8px; }' +
       '.navmenu { display: block !important; width: 100% !important; order: 3 !important; padding: 4px 0 !important; }' +
